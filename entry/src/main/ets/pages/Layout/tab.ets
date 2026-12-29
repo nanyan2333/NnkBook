@@ -35,7 +35,10 @@ export struct TabsPage {
 
   aboutToAppear(): void {
     for (let date of this.lastMonth) {
-      readFile(date).then((res) => {
+      readFile(date).then((res: bookItem[]) => {
+        if (res.length === 0) {
+          return
+        }
         this.allData = [...res, ...this.allData]
         for (let item of res) {
           this.dailyCount += 1
